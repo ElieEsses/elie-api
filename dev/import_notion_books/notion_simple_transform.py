@@ -29,11 +29,7 @@ def run_transform_pipeline(df):
     def map_author(value):
         if pd.isna(value):
             return []
-        return [
-            author.strip()
-            for author in value.split(",")
-            if author.strip()
-        ]
+        return [author.strip() for author in value.split(",") if author.strip()]
 
     def map_rating(value):
         if pd.isna(value):
