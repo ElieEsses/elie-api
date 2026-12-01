@@ -78,14 +78,14 @@ Commands are defined in the `justfile`.
 | Command | Description |
 |---|---|
 | `just run` | Start the development server |
+| `just deploy "message"` | Regenerate environment template, lint, commit, push, and deploy |
 | `just lint` | Run Ruff linter with automatic fixes |
 | `just format` | Run Ruff format with automatic fixes |
 | `just ruff` | Run Ruff formatter and check with automatic fixes |
 | `just token` | Get a Supabase access token |
-| `just tunnel` | Start a Cloudflare tunnel |
-| `just deploy "message"` | Regenerate environment template, lint, commit, push, and deploy |
+| `just env-example` | Duplicate .env file as .env.example without secrets |
 | `just key` | Generate a secure API key |
-| `just env-example` | Duplicate .env file as .env.example without secrets|
+| `just tunnel` | Start a Cloudflare tunnel |
 | `just alembic-check` | Run Alembic checks to compare Python models with ground-truth Postgres |
 | `just alembic-revision` | Generate Alembic migration file with optional message |
 | `just alembic-upgrade` | Execute Alembic migration file to update Postgres |
