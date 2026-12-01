@@ -16,7 +16,7 @@ format:
     uv run ruff format .
 
 # lint and format
-check: lint format
+ruff: lint format
     
 # start fastapi server
 run:
@@ -41,3 +41,15 @@ env-example:
 # run automated tests
 test:
     uv run python -m pytest
+
+# run alembic checks
+alembic-check:
+    uv run alembic check
+
+# run alembic migrations with an optional message
+alembic-revision message="Update":
+    uv run alembic revision --autogenerate -m "{{message}}"
+
+# run alembic migrations
+alembic-upgrade:
+    uv run alembic upgrade head
