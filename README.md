@@ -51,7 +51,7 @@ Project-specific database models are defined in `app/projects/<project>/db/db_mo
 
 ### Database Migrations
 
-Alembic manages version-controlled database schema migrations. Migration scripts are stored in `alembic/versions/`.
+Alembic manages database migrations. Migration scripts are stored in `alembic/versions/`.
 
 When modifying database models:
 
@@ -65,11 +65,11 @@ When modifying database models:
 
 5. Run `just alembic-upgrade` to apply pending migrations.
 
-6. Run 'just alembic-check' to verify schema consistency.
+6. Run `just alembic-check` to verify schema consistency.
 
 Supabase authentication tables are excluded from Alembic's automatic migration management.
 
-Standard Alembic commands can also be executed using uv run alembic <command>.
+Standard Alembic commands can also be executed using `uv run alembic <command>`.
 
 ## Development Commands
 
