@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -25,6 +25,7 @@ class BookResponse(BaseModel):
     pages_read: int
     nfc_url: str | None = None
     rating: float | None = None
+    date_finished: date | None = None
 
     model_config = ConfigDict(from_attributes=True)
 

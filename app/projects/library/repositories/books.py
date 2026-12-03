@@ -1,4 +1,5 @@
 import logging
+from datetime import date
 from uuid import UUID
 
 from sqlalchemy import select
@@ -32,6 +33,7 @@ def get_all(user_id: UUID) -> list[BookResponse]:
                     "pages_read": library_entry.pages_read,
                     "nfc_url": library_entry.nfc_url,
                     "rating": library_entry.rating,
+                    "date_finished": library_entry.date_finished,
                 }
             )
             for book, library_entry in books
@@ -70,6 +72,7 @@ def get_by_id(user_id: UUID, book_id: int) -> BookResponse | None:
                 "pages_read": library_entry.pages_read,
                 "nfc_url": library_entry.nfc_url,
                 "rating": library_entry.rating,
+                "date_finished": library_entry.date_finished,
             }
         )
 
@@ -173,28 +176,36 @@ def update_progress(
                 else:
                     entry.status = "reading"
 
-        # updates status and pages_read based on status
+        # updates status and pages_read, date_finished based on status
         if "status" in changes:
             entry.status = changes["status"]
             if changes["status"] == "unread":
                 entry.pages_read = 0
                 entry.rating = 0
             elif changes["status"] == "finished":
-                # get the total number of pages from the Book table
                 if book is not None and book.num_pages is not None:
                     entry.pages_read = book.num_pages
 
+        # updates date_finished based on status
+        if entry.status == "finished":
+            if entry.date_finished is None:
+                entry.date_finished = date.today()
+            else:
+                entry.date_finished = None
+
+        # updates rating
         if "rating" in changes:
             entry.rating = changes["rating"]
 
         session.commit()
 
         logger.info(
-            "Reading progress updated: book_id=%s, pages=%s, status=%s, rating=%s",
+            "Reading progress updated: book_id=%s, pages=%s, status=%s, rating=%s, date_finished=%s",
             book_id,
             entry.pages_read,
             entry.status,
             entry.rating,
+            entry.date_finished,
         )
 
         return get_by_id(user_id, book_id)
