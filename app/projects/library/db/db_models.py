@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 from uuid import UUID
 
 from sqlalchemy import (
@@ -60,7 +60,7 @@ class Library(Base):
         Text, nullable=False, default="https://library.app.elie-esses.com/library"
     )
     rating: Mapped[float] = mapped_column(nullable=False, default=0)
-    date_finished: Mapped[datetime | None] = mapped_column(Date, nullable=True)
+    date_finished: Mapped[date | None] = mapped_column(Date, nullable=True)
 
 
 class Note(Base):
