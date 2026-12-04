@@ -16,7 +16,7 @@ format:
     uv run ruff format .
 
 # lint and format
-ruff: lint format
+check: lint format
     
 # start fastapi server
 run:

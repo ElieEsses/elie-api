@@ -1,8 +1,8 @@
 from logging.config import fileConfig
 
 from alembic import context
+from app.auth.db import db_models as auth_db_models  # noqa: F401
 from app.projects.library.db import db_models as library_db_models  # noqa: F401
-from app.shared.auth import db_models as auth_db_models  # noqa: F401
 from app.shared.database import Base, engine
 
 # this is the Alembic Config object, which provides

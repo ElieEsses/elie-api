@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException
 
 import app.projects.library.repositories.books as books
 import app.projects.library.repositories.notes as notes
+from app.auth.services.dependencies import get_current_user_id
 from app.projects.library.models.models import (
     BookData,
     BookResponse,
@@ -12,7 +13,6 @@ from app.projects.library.models.models import (
     ReadingProgressUpdate,
 )
 from app.projects.library.services.book_lookup import get_book_data
-from app.shared.auth.auth import get_current_user_id
 
 router = APIRouter(prefix="/books", tags=["Digital Library"])
 
