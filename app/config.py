@@ -20,8 +20,6 @@ class Settings(BaseSettings):
     open_library_cover_url: str = "https://covers.openlibrary.org"
 
     db_connection_string: str
-    db_url: str
-    db_publishable_key: str
 
     textbelt_api_key: str
     elie_number: str
