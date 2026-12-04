@@ -3,10 +3,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
-from app.auth.routers.auth import router as auth_router
+from app.auth.router import router as auth_router
 from app.config import config
-from app.projects.library.routers.books import router as books_router
-from app.projects.water.routers.water import router as water_router
+from app.projects.library.router import router as books_router
+from app.projects.water.router import router as water_router
 from app.shared.logging import setup_logging
 from app.shared.rate_limit import limiter
 

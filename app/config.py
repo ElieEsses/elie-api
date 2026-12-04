@@ -10,7 +10,7 @@ class Settings(BaseSettings):
 
     jwt_secret: str
     registration_enabled: bool = False
-    
+
     frontend_url: str
 
     google_api_key: str

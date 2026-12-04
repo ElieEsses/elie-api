@@ -2,8 +2,8 @@ from uuid import UUID
 
 from sqlalchemy import select
 
-from app.auth.db.db_models import User
-from app.auth.models.models import AuthRequest, UserResponse
+from app.auth.db_models import User
+from app.auth.schemas import AuthRequest, UserResponse
 from app.auth.services.passwords import hash_password, verify_password
 from app.shared.database import get_session
 

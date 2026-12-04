@@ -71,6 +71,9 @@ Supabase authentication tables are excluded from Alembic's automatic migration m
 
 Standard Alembic commands can also be executed using `uv run alembic <command>`.
 
+## Authentication
+TODO 
+
 ## Development Commands
 
 Commands are defined in the `justfile`.
@@ -87,7 +90,7 @@ Commands are defined in the `justfile`.
 | `just key` | Generate a secure API key |
 | `just tunnel` | Start a Cloudflare tunnel |
 | `just alembic-check` | Run Alembic checks to compare Python models with ground-truth Postgres |
-| `just alembic-revision` | Generate Alembic migration file with optional message |
+| `just alembic-migration` | Generate Alembic migration file with optional message |
 | `just alembic-upgrade` | Execute Alembic migration file to update Postgres |
 
 Run `just --list` to see all commands.
@@ -99,20 +102,27 @@ app/
 ├── main.py
 ├── config.py
 ├── shared/
-│   ├── auth.py
 │   ├── database.py
-│   └── logging.py
+│   ├── logging.py
+│   └── rate_limit.py
+├── auth/
+│   ├── services/
+│   ├── db_models.py
+│   ├── dependencies.py
+│   ├── repository.py
+│   ├── router.py
+│   └── schemas.py
 └── projects/
     ├── library/
-    │   ├── api/
-    │   ├── db/
-    │   ├── models/
     │   ├── repositories/
-    │   └── services/
+    │   ├── services/
+    │   ├── db_models.py
+    │   ├── router.py
+    │   └── schemas.py
     └── water/
-        ├── api/
-        ├── models/
-        └── services/
+    │   ├── services/
+    │   ├── router.py
+    │   └── schemas.py
 ```
 
 Each project contains its own API routes, models, and business logic. Shared infrastructure lives in `app/shared/`.

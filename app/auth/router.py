@@ -3,12 +3,12 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy.exc import IntegrityError
 
-import app.auth.repositories.auth as auth
-from app.auth.models.models import AuthRequest, LoginResponse, UserResponse
-from app.auth.services.dependencies import get_current_user_id
+import app.auth.repository as auth
+from app.auth.dependencies import get_current_user_id
+from app.auth.schemas import AuthRequest, LoginResponse, UserResponse
 from app.auth.services.tokens import create_access_token
-from app.shared.rate_limit import limiter
 from app.config import config
+from app.shared.rate_limit import limiter
 
 router = APIRouter(prefix="/auth", tags=["Auth"])
 

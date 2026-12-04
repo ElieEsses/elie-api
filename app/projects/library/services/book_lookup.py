@@ -2,7 +2,7 @@ from requests import RequestException
 from requests import get as requests_get
 
 from app.config import config
-from app.projects.library.models.models import BookData
+from app.projects.library.schemas import BookData
 
 
 def get_book_data(isbn: str) -> BookData | None:

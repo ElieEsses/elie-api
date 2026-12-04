@@ -4,8 +4,8 @@ from fastapi import APIRouter, Depends, HTTPException
 
 import app.projects.library.repositories.books as books
 import app.projects.library.repositories.notes as notes
-from app.auth.services.dependencies import get_current_user_id
-from app.projects.library.models.models import (
+from app.auth.dependencies import get_current_user_id
+from app.projects.library.schemas import (
     BookData,
     BookResponse,
     NoteCreate,
