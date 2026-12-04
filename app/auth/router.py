@@ -1,3 +1,4 @@
+import logging
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
@@ -9,6 +10,8 @@ from app.auth.schemas import AuthRequest, UserResponse
 from app.auth.services.tokens import create_access_token
 from app.config import config
 from app.shared.rate_limit import limiter
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/auth", tags=["Auth"])
 
@@ -37,7 +40,15 @@ def register(request: Request, body: AuthRequest) -> UserResponse:
 @router.post("/login", response_model=UserResponse)
 @limiter.limit("5/minute")
 def login(request: Request, response: Response, body: AuthRequest) -> UserResponse:
+    logger.info(
+        "Login attempt: email=%s, ip=%s",
+        body.email,
+        request.client.host if request.client else "unknown",
+    )
     user = auth.authenticate_user(body)
+
+    print("Client:", request.client)
+    print("Real IP:", request.headers.get("x-real-ip"))
 
     if user is None:
         raise HTTPException(
