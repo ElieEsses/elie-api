@@ -6,18 +6,11 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-SUPABASE_URL = os.getenv("DB_URL") or ""
-SUPABASE_KEY = os.getenv("DB_PUBLISHABLE_KEY") or ""
 EMAIL = os.getenv("TOKEN_USER")
 PASSWORD = os.getenv("TOKEN_PASSWORD")
 
 response = requests.post(
-    f"{SUPABASE_URL.rstrip('/')}/auth/v1/token",
-    params={"grant_type": "password"},
-    headers={
-        "apikey": SUPABASE_KEY,
-        "Content-Type": "application/json",
-    },
+    "http://localhost:8000/auth/login",
     json={
         "email": EMAIL,
         "password": PASSWORD,
@@ -31,7 +24,7 @@ if not response.ok:
 
 response.raise_for_status()
 
-access_token = response.json()["access_token"]
+access_token = response.cookies["access_token"]
 
 subprocess.run(
     ["pbcopy"],

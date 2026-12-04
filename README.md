@@ -47,7 +47,9 @@ The project uses Supabase (PostgreSQL) with SQLAlchemy as its ORM.
 
 Database connection and sessions are in `app/shared/database.py`.
 
-Project-specific database models are defined in `app/projects/<project>/db/db_models.py`
+Project-specific database models are defined in `app/projects/<project>/db_models.py`.
+
+Authentication database models are defined in `app/auth/db_models.py`
 
 ### Database Migrations
 
@@ -72,7 +74,23 @@ Supabase authentication tables are excluded from Alembic's automatic migration m
 Standard Alembic commands can also be executed using `uv run alembic <command>`.
 
 ## Authentication
-TODO 
+
+The API implements its own JWT-based authentication.
+
+- Passwords are hashed using Argon2id.
+- Access tokens are signed using HS256 and expire after 45 minutes.
+- Protected endpoints require an `Authorization: Bearer <token>` header.
+- Registration is disabled by default and controlled by `REGISTRATION_ENABLED`.
+- Login and registration endpoints are rate-limited using SlowAPI.
+- Internal service endpoints use the `X-Internal-API-Key` header.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/auth/register` | Register a new user |
+| POST | `/auth/login` | Authenticate and obtain an access token |
+| GET | `/auth/me` | Retrieve the authenticated user's information |
+
+Authentication logic lives in `app/auth/`. User accounts are stored in PostgreSQL.
 
 ## Development Commands
 
@@ -83,15 +101,15 @@ Commands are defined in the `justfile`.
 | `just run` | Start the development server |
 | `just deploy "message"` | Regenerate environment template, lint, commit, push, and deploy |
 | `just lint` | Run Ruff linter with automatic fixes |
-| `just format` | Run Ruff format with automatic fixes |
+| `just format` | Format code with Ruff |
 | `just check` | Run Ruff formatter and check with automatic fixes |
-| `just token` | Get a Supabase access token |
+| `just token` | Get an API access token |
 | `just env-example` | Duplicate .env file as .env.example without secrets |
 | `just key` | Generate a secure API key |
 | `just tunnel` | Start a Cloudflare tunnel |
 | `just alembic-check` | Run Alembic checks to compare Python models with ground-truth Postgres |
 | `just alembic-migration` | Generate Alembic migration file with optional message |
-| `just alembic-upgrade` | Execute Alembic migration file to update Postgres |
+| `just alembic-upgrade` | Apply pending database migrations |
 
 Run `just --list` to see all commands.
 
@@ -120,9 +138,9 @@ app/
     │   ├── router.py
     │   └── schemas.py
     └── water/
-    │   ├── services/
-    │   ├── router.py
-    │   └── schemas.py
+        ├── services/
+        ├── router.py
+        └── schemas.py
 ```
 
 Each project contains its own API routes, models, and business logic. Shared infrastructure lives in `app/shared/`.

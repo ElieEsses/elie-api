@@ -1,7 +1,7 @@
 import secrets
 from uuid import UUID
 
-from fastapi import Depends, HTTPException
+from fastapi import Depends, HTTPException, Request
 from fastapi.security import APIKeyHeader, HTTPAuthorizationCredentials, HTTPBearer
 from jwt.exceptions import InvalidTokenError
 
@@ -12,26 +12,27 @@ bearer_scheme = HTTPBearer(auto_error=False)
 
 
 def get_current_user_id(
+    request: Request,
     credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
 ) -> UUID:
-    if credentials is None:
+    token = (
+        credentials.credentials if credentials else request.cookies.get("access_token")
+    )
+
+    if token is None:
         raise HTTPException(
             status_code=401,
             detail="Missing access token",
-            headers={"WWW-Authenticate": "Bearer"},
         )
 
     try:
-        return verify_access_token(credentials.credentials)
+        return verify_access_token(token)
     except (InvalidTokenError, ValueError):
         raise HTTPException(
             status_code=401,
             detail="Invalid or expired access token",
-            headers={"WWW-Authenticate": "Bearer"},
         )
 
-
-bearer_scheme = HTTPBearer()
 
 internal_key_scheme = APIKeyHeader(
     name="X-Internal-API-Key",

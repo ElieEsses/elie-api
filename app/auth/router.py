@@ -1,11 +1,11 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from sqlalchemy.exc import IntegrityError
 
 import app.auth.repository as auth
 from app.auth.dependencies import get_current_user_id
-from app.auth.schemas import AuthRequest, LoginResponse, UserResponse
+from app.auth.schemas import AuthRequest, UserResponse
 from app.auth.services.tokens import create_access_token
 from app.config import config
 from app.shared.rate_limit import limiter
@@ -34,9 +34,9 @@ def register(request: Request, body: AuthRequest) -> UserResponse:
         )
 
 
-@router.post("/login", response_model=LoginResponse)
+@router.post("/login", response_model=UserResponse)
 @limiter.limit("5/minute")
-def login(request: Request, body: AuthRequest) -> LoginResponse:
+def login(request: Request, response: Response, body: AuthRequest) -> UserResponse:
     user = auth.authenticate_user(body)
 
     if user is None:
@@ -45,7 +45,19 @@ def login(request: Request, body: AuthRequest) -> LoginResponse:
             detail="Invalid email or password",
         )
 
-    return LoginResponse(access_token=create_access_token(user.id))
+    token = create_access_token(user.id)
+
+    response.set_cookie(
+        key="access_token",
+        value=token,
+        httponly=True,
+        secure=config.env == "prod",
+        samesite="lax",
+        max_age=45 * 60,
+        path="/",
+    )
+
+    return user
 
 
 @router.get("/me", response_model=UserResponse)
@@ -58,3 +70,11 @@ def me(
         raise HTTPException(status_code=401, detail="Invalid user")
 
     return user
+
+
+@router.post("/logout", status_code=204)
+def logout(response: Response) -> None:
+    response.delete_cookie(
+        key="access_token",
+        path="/",
+    )
