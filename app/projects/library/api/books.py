@@ -12,7 +12,7 @@ from app.projects.library.models.models import (
     ReadingProgressUpdate,
 )
 from app.projects.library.services.book_lookup import get_book_data
-from app.shared.auth import get_current_user_id
+from app.shared.auth.auth import get_current_user_id
 
 router = APIRouter(prefix="/books", tags=["Digital Library"])
 
