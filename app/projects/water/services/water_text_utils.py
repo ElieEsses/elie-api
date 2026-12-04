@@ -4,7 +4,7 @@ from random import choice
 import requests
 
 from app.config import config
-from app.projects.water.models.models import TextResponse
+from app.projects.water.schemas import TextResponse
 from app.projects.water.services.message_lists import (
     greetings,
     love_emojis,

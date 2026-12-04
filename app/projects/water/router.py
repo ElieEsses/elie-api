@@ -2,14 +2,14 @@ import logging
 
 from fastapi import APIRouter, Depends, HTTPException
 
+from app.auth.dependencies import get_current_user_id, verify_internal_api_key
 from app.config import config
-from app.projects.water.models.models import TextQuotaResponse, TextResponse
+from app.projects.water.schemas import TextQuotaResponse, TextResponse
 from app.projects.water.services.water_text_utils import (
     get_textbelt_quota,
     send_message,
     send_water_reminder,
 )
-from app.shared.auth.auth import get_current_user_id, verify_internal_api_key
 
 logger = logging.getLogger(__name__)
 

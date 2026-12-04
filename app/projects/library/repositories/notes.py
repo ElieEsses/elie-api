@@ -3,8 +3,8 @@ from uuid import UUID
 
 from sqlalchemy import select
 
-from app.projects.library.db.db_models import Note
-from app.projects.library.models.models import (
+from app.projects.library.db_models import Note
+from app.projects.library.schemas import (
     NoteCreate,
     NoteResponse,
 )

@@ -1,18 +1,21 @@
 [project]
-name = "library-backend"
+name = "elie-api"
 version = "0.1.0"
-description = "Add your description here"
+description = "FastAPI backend for personal projects"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "alembic>=1.20.1",
+    "argon2-cffi>=25.1.0",
     "dotenv>=0.9.9",
+    "email-validator>=2.4.0",
     "fastapi>=0.162.2",
     "psycopg[binary]>=3.3.8",
     "pydantic>=2.14.3",
     "pydantic-settings>=2.16.2",
     "pyjwt[crypto]>=2.15.1",
     "requests>=2.34.2",
+    "slowapi>=0.1.10",
     "sqlalchemy>=2.1.8",
     "uvicorn[standard]>=0.54.0",
 ]

@@ -3,27 +3,17 @@ from uuid import UUID
 
 from sqlalchemy import (
     BigInteger,
-    Column,
     Date,
     DateTime,
     ForeignKey,
     ForeignKeyConstraint,
-    Table,
     Text,
-    Uuid,
     func,
 )
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.shared.database import Base
-
-auth_users = Table(
-    "users",
-    Base.metadata,
-    Column("id", Uuid, primary_key=True),
-    schema="auth",
-)
 
 
 class Book(Base):
@@ -48,7 +38,7 @@ class Library(Base):
         return f"Library(user_id={self.user_id}, book_id={self.book_id})"
 
     user_id: Mapped[UUID] = mapped_column(
-        ForeignKey("auth.users.id"),
+        ForeignKey("users.id"),
         primary_key=True,
     )
     book_id: Mapped[int] = mapped_column(

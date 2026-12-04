@@ -1,8 +1,8 @@
 from logging.config import fileConfig
 
 from alembic import context
-from app.projects.library.db import db_models as library_db_models  # noqa: F401
-from app.shared.auth import db_models as auth_db_models  # noqa: F401
+from app.auth import db_models as auth_db_models  # noqa: F401
+from app.projects.library import db_models as library_db_models  # noqa: F401
 from app.shared.database import Base, engine
 
 # this is the Alembic Config object, which provides
@@ -19,7 +19,6 @@ if config.config_file_name is not None:
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
 target_metadata = Base.metadata
-print(target_metadata.tables.keys())
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:

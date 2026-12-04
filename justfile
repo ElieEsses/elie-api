@@ -16,7 +16,7 @@ format:
     uv run ruff format .
 
 # lint and format
-ruff: lint format
+check: lint format
     
 # start fastapi server
 run:
@@ -47,7 +47,7 @@ alembic-check:
     uv run alembic check
 
 # run alembic migrations with an optional message
-alembic-revision message="Update":
+alembic-migration message="Update":
     uv run alembic revision --autogenerate -m "{{message}}"
 
 # run alembic migrations

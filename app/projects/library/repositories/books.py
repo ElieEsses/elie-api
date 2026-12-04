@@ -4,8 +4,8 @@ from uuid import UUID
 
 from sqlalchemy import select
 
-from app.projects.library.db.db_models import Book, Library
-from app.projects.library.models.models import (
+from app.projects.library.db_models import Book, Library
+from app.projects.library.schemas import (
     BookData,
     BookResponse,
     ReadingProgressUpdate,
@@ -190,8 +190,8 @@ def update_progress(
         if entry.status == "finished":
             if entry.date_finished is None:
                 entry.date_finished = date.today()
-            else:
-                entry.date_finished = None
+        else:
+            entry.date_finished = None
 
         # updates rating
         if "rating" in changes:
