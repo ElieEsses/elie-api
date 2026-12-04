@@ -51,6 +51,7 @@ def login(request: Request, response: Response, body: AuthRequest) -> UserRespon
     print("Real IP:", request.headers.get("x-real-ip"))
 
     if user is None:
+        logger.warning("Login failed: email=%s", body.email)
         raise HTTPException(
             status_code=401,
             detail="Invalid email or password",
