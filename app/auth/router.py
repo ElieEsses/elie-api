@@ -9,7 +9,7 @@ from app.auth.dependencies import get_current_user_id
 from app.auth.schemas import AuthRequest, UserResponse
 from app.auth.services.tokens import create_access_token
 from app.config import config
-from app.shared.rate_limit import limiter
+from app.shared.rate_limit import get_client_ip, limiter
 
 logger = logging.getLogger(__name__)
 
@@ -43,7 +43,7 @@ def login(request: Request, response: Response, body: AuthRequest) -> UserRespon
     logger.info(
         "Login attempt: email=%s, ip=%s",
         body.email,
-        request.client.host if request.client else "unknown",
+        get_client_ip(request),
     )
     user = auth.authenticate_user(body)
 
