@@ -3,7 +3,7 @@
 default:
     @just --list
 
-# get supabase token
+# get auth token
 token:
     uv run python -m dev.get_token
 
