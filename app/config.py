@@ -8,7 +8,6 @@ class Settings(BaseSettings):
 
     internal_api_key: str
 
-    jwt_secret: str
     registration_enabled: bool = False
 
     frontend_url: str
