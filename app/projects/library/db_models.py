@@ -31,11 +31,11 @@ class Book(Base):
     cover_url: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
-class Library(Base):
-    __tablename__ = "libraries"
+class LibraryEntry(Base):
+    __tablename__ = "library_entries"
 
     def __repr__(self) -> str:
-        return f"Library(user_id={self.user_id}, book_id={self.book_id})"
+        return f"LibraryEntry(user_id={self.user_id}, book_id={self.book_id})"
 
     user_id: Mapped[UUID] = mapped_column(
         ForeignKey("users.id"),
@@ -72,7 +72,7 @@ class Note(Base):
     __table_args__ = (
         ForeignKeyConstraint(
             ["book_id", "user_id"],
-            ["libraries.book_id", "libraries.user_id"],
+            ["library_entries.book_id", "library_entries.user_id"],
             ondelete="CASCADE",
             onupdate="CASCADE",
         ),
