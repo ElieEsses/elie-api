@@ -4,7 +4,7 @@ from uuid import UUID
 
 from sqlalchemy import select
 
-from app.projects.library.db_models import Book, Library
+from app.projects.library.db_models import Book, LibraryEntry
 from app.projects.library.schemas import (
     BookData,
     BookResponse,
@@ -18,9 +18,9 @@ logger = logging.getLogger(__name__)
 def get_all(user_id: UUID) -> list[BookResponse]:
     with get_session() as session:
         query = (
-            select(Book, Library)
-            .join(Library, Book.id == Library.book_id)
-            .where(Library.user_id == user_id)
+            select(Book, LibraryEntry)
+            .join(LibraryEntry, Book.id == LibraryEntry.book_id)
+            .where(LibraryEntry.user_id == user_id)
         )
 
         books = session.execute(query).all()
@@ -53,9 +53,9 @@ def get_all(user_id: UUID) -> list[BookResponse]:
 def get_by_id(user_id: UUID, book_id: int) -> BookResponse | None:
     with get_session() as session:
         query = (
-            select(Book, Library)
-            .join(Library, Book.id == Library.book_id)
-            .where(Library.user_id == user_id, Book.id == book_id)
+            select(Book, LibraryEntry)
+            .join(LibraryEntry, Book.id == LibraryEntry.book_id)
+            .where(LibraryEntry.user_id == user_id, Book.id == book_id)
         )
 
         result = session.execute(query).first()
@@ -93,14 +93,14 @@ def add(user_id: UUID, book_data: BookData) -> BookResponse | None:
 
         # if the book already exists in the database, check if it is already in the user's library
         else:
-            existing_entry = session.get(Library, (user_id, book.id))
+            existing_entry = session.get(LibraryEntry, (user_id, book.id))
 
             if existing_entry is not None:
                 raise ValueError("This book is already in your library")
 
         # if the book is not in the user's library, add it
         nfc_url = f"https://app.elie-esses.com/library/{book.id}"
-        library_entry = Library(user_id=user_id, book_id=book.id, nfc_url=nfc_url)
+        library_entry = LibraryEntry(user_id=user_id, book_id=book.id, nfc_url=nfc_url)
 
         session.add(library_entry)
         book_id = book.id
@@ -113,7 +113,7 @@ def add(user_id: UUID, book_data: BookData) -> BookResponse | None:
 
 def delete(user_id: UUID, book_id: int) -> bool | None:
     with get_session() as session:
-        entry = session.get(Library, (user_id, book_id))
+        entry = session.get(LibraryEntry, (user_id, book_id))
 
         if entry is None:
             return None
@@ -155,7 +155,7 @@ def update_progress(
     user_id: UUID, book_id: int, update: ReadingProgressUpdate
 ) -> BookResponse | None:
     with get_session() as session:
-        entry = session.get(Library, (user_id, book_id))
+        entry = session.get(LibraryEntry, (user_id, book_id))
 
         if entry is None:
             return None

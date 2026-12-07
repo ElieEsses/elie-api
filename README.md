@@ -66,15 +66,17 @@ When modifying database models:
 
 1. Update the relevant SQLAlchemy models.
 
-2. Run `just alembic-check` to identify schema differences.
+2. Make sure models are imported into `alembic/env.py`.
 
-3. Run `just alembic-revision "<description of change">` to generate a migration.
+3. Run `just alembic-check` to identify schema differences.
 
-4. Review the generated migration file.
+4. Run `just alembic-revision "<description of change">` to generate a migration.
 
-5. Run `just alembic-upgrade` to apply pending migrations.
+5. Review generated migration file.
 
-6. Run `just alembic-check` to verify schema consistency.
+6. Run `just alembic-upgrade` to apply migration.
+
+7. Run `just alembic-check` to verify.
 
 Standard Alembic commands can also be executed using `uv run alembic <command>`.
 
