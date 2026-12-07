@@ -82,23 +82,24 @@ Standard Alembic commands can also be executed using `uv run alembic <command>`.
 
 ## Authentication
 
-The API implements its own JWT-based authentication.
+The API uses PostgreSQL-backed sessions.
 
-- Passwords are hashed using Argon2id.
-- Access tokens are signed using HS256 and expire after 45 minutes.
-- Protected endpoints require an `Authorization: Bearer <token>` header.
+- Passwords are hashed with Argon2id.
+- On login, the API sets an `HttpOnly` cookie containing a random session token. Sessions expire 30 days after login. PostgreSQL stores the token’s hash.
+- Protected endpoints accept the session cookie or an `Authorization: Bearer <token>` header.
+- Logout deletes the current session from PostgreSQL and clears the cookie.
 - Registration is disabled by default and controlled by `REGISTRATION_ENABLED`.
-- Login and registration endpoints are rate-limited using SlowAPI.
+- Login and registration are rate limited using SlowAPI.
 - Internal service endpoints use the `X-Internal-API-Key` header.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/auth/register` | Register a new user |
-| POST | `/auth/login` | Authenticate and obtain an access token |
-| POST | `/auth/logout` | Removes token |
-| GET | `/auth/me` | Retrieve the authenticated user's information |
+| POST | `/auth/register` | Register a new user when registration is enabled |
+| POST | `/auth/login` | Verify credentials and start a session |
+| POST | `/auth/logout` | End the current browser session |
+| GET | `/auth/me` | Retrieve the authenticated user’s information |
 
-Authentication logic lives in `app/auth/`. User accounts are stored in PostgreSQL.
+Authentication code lives in `app/auth/`. PostgreSQL stores user accounts in `users` and sessions in `auth_sessions`.
 
 ## Development Commands
 

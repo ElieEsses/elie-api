@@ -7,7 +7,6 @@ from sqlalchemy.exc import IntegrityError
 import app.auth.repository as auth
 from app.auth.dependencies import get_current_user_id
 from app.auth.schemas import AuthRequest, UserResponse
-from app.auth.services.tokens import create_access_token
 from app.config import config
 from app.shared.rate_limit import get_client_ip, limiter
 
@@ -54,7 +53,7 @@ def login(request: Request, response: Response, body: AuthRequest) -> UserRespon
             detail="Invalid email or password",
         )
 
-    token = create_access_token(user.id)
+    token = auth.create_auth_session(user.id)
 
     response.set_cookie(
         key="access_token",
@@ -62,7 +61,7 @@ def login(request: Request, response: Response, body: AuthRequest) -> UserRespon
         httponly=True,
         secure=config.env == "prod",
         samesite="lax",
-        max_age=45 * 60,
+        max_age=30 * 24 * 60 * 60,
         path="/",
     )
 
@@ -82,8 +81,8 @@ def me(
 
 
 @router.post("/logout", status_code=204)
-def logout(response: Response) -> None:
-    response.delete_cookie(
-        key="access_token",
-        path="/",
-    )
+def logout(request: Request, response: Response) -> None:
+    token = request.cookies.get("access_token")
+    if token:
+        auth.delete_auth_session(token)
+    response.delete_cookie(key="access_token", path="/")

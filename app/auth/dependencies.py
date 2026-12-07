@@ -5,7 +5,7 @@ from fastapi import Depends, HTTPException, Request
 from fastapi.security import APIKeyHeader, HTTPAuthorizationCredentials, HTTPBearer
 from jwt.exceptions import InvalidTokenError
 
-from app.auth.services.tokens import verify_access_token
+from app.auth.repository import get_session_user_id
 from app.config import config
 
 bearer_scheme = HTTPBearer(auto_error=False)
@@ -26,7 +26,10 @@ def get_current_user_id(
         )
 
     try:
-        return verify_access_token(token)
+        user_id = get_session_user_id(token)
+        if user_id is None:
+            raise HTTPException(status_code=401, detail="Invalid or expired session")
+        return user_id
     except (InvalidTokenError, ValueError):
         raise HTTPException(
             status_code=401,
