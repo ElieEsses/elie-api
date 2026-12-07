@@ -93,6 +93,7 @@ The API implements its own JWT-based authentication.
 |---|---|---|
 | POST | `/auth/register` | Register a new user |
 | POST | `/auth/login` | Authenticate and obtain an access token |
+| POST | `/auth/logout` | Removes token |
 | GET | `/auth/me` | Retrieve the authenticated user's information |
 
 Authentication logic lives in `app/auth/`. User accounts are stored in PostgreSQL.
