@@ -43,13 +43,20 @@ Swagger documentation is available at [localhost:8000/docs](http://localhost:800
 
 ## Database
 
-The project uses Supabase (PostgreSQL) with SQLAlchemy as its ORM.
+The project uses PostgreSQL hosted on Railway, with SQLAlchemy as its ORM.
+
+Set `DB_CONNECTION_STRING` in the environment where FastAPI runs:
+
+| Environment | Connection |
+| --- | --- |
+| Deployed API | In Railway, set `DB_CONNECTION_STRING` to `elie-db`’s private `DATABASE_URL`. |
+| Local development | In your local `.env`, set `DB_CONNECTION_STRING` to `elie-db`’s `DATABASE_PUBLIC_URL`. |
+
+Both connection strings should start with `postgresql+psycopg://`.
 
 Database connection and sessions are in `app/shared/database.py`.
 
-Project-specific database models are defined in `app/projects/<project>/db_models.py`.
-
-Authentication database models are defined in `app/auth/db_models.py`
+Project models are defined in `app/projects/<project>/db_models.py`, and authentication models live in `app/auth/db_models.py`
 
 ### Database Migrations
 
@@ -68,8 +75,6 @@ When modifying database models:
 5. Run `just alembic-upgrade` to apply pending migrations.
 
 6. Run `just alembic-check` to verify schema consistency.
-
-Supabase authentication tables are excluded from Alembic's automatic migration management.
 
 Standard Alembic commands can also be executed using `uv run alembic <command>`.
 
