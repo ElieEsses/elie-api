@@ -82,10 +82,11 @@ Standard Alembic commands can also be executed using `uv run alembic <command>`.
 
 ## Authentication
 
-The API uses PostgreSQL-backed sessions.
+The API uses Postgres-backed sessions.
 
 - Passwords are hashed with Argon2id.
-- On login, the API sets an `HttpOnly` cookie containing a random session token. Sessions expire 30 days after login. PostgreSQL stores the token’s hash.
+- On login, the API sets an `HttpOnly` cookie containing a session token. Postgres stores the token’s hash.
+- Sessions expire 30 days after login. 
 - Protected endpoints accept the session cookie or an `Authorization: Bearer <token>` header.
 - Logout deletes the current session from PostgreSQL and clears the cookie.
 - Registration is disabled by default and controlled by `REGISTRATION_ENABLED`.
